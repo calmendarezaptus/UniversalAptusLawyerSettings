@@ -20,6 +20,7 @@ import {
   sincronizarAbogado, TIPO_RESPONSABLE_LABEL, updateAbogado,
   type Abogado, type AbogadoForm, type Nivel, type Option, type TipoResponsable, type UsuarioBooks,
 } from '@/lib/abogados'
+import { MenuButton } from '@/components/MenuButton'
 
 type Modal = { isOpen: boolean; type: StatusModalType; title: string; message: string }
 const uncertainOf = (error: unknown) => error instanceof Error && 'uncertain' in error && (error as { uncertain?: boolean }).uncertain === true
@@ -168,6 +169,7 @@ function App() {
               <div className="flex items-center gap-3">
                 <h1 className="text-2xl font-bold text-slate-900 tracking-tight">Configuración de abogados</h1>
                 <ThemeMenu theme={theme} setTheme={setTheme} />
+                <MenuButton />
               </div>
               <p className="text-slate-500 text-sm mt-0.5">Nivel, tarifa propia, enlace con Books y quién puede ser responsable</p>
             </div>
